@@ -4,26 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>NutriScan — Meal Tracker &amp; Nutrition Studio</title>
+    <title>NutriScan</title>
     <style>
         :root {
-            --bg: #f2f7f4;
-            --surface: rgba(255, 255, 255, 0.94);
-            --surface-2: #f7fbf9;
-            --text: #112118;
-            --muted: #586c60;
-            --line: #d9e6de;
+            --bg: #eef6f1;
+            --surface: #ffffff;
+            --surface-2: #f6fbf8;
+            --text: #102318;
+            --muted: #586e61;
+            --line: #d6e6dc;
             --green: #15803d;
             --green-bright: #16a34a;
             --green-soft: #dcfce7;
             --teal: #0f766e;
-            --teal-soft: #ccfbf1;
             --amber: #b45309;
             --amber-soft: #fef3c7;
             --rose: #be123c;
             --rose-soft: #ffe4e6;
-            --shadow-lg: 0 20px 45px -15px rgba(17, 33, 24, 0.10), 0 6px 16px -8px rgba(17, 33, 24, 0.05);
-            --shadow-sm: 0 4px 12px rgba(17, 33, 24, 0.04);
+            --shadow: 0 20px 45px -16px rgba(16, 35, 24, 0.12);
             --r-xl: 22px;
             --r-lg: 16px;
             --r-md: 12px;
@@ -33,120 +31,174 @@
             margin: 0;
             font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
             color: var(--text);
-            background-color: var(--bg);
-            background-image:
-                radial-gradient(circle at 12% 10%, rgba(22, 163, 74, 0.15) 0%, transparent 38%),
-                radial-gradient(circle at 88% 14%, rgba(15, 118, 110, 0.14) 0%, transparent 40%),
-                radial-gradient(circle at 75% 88%, rgba(217, 119, 6, 0.08) 0%, transparent 36%),
-                radial-gradient(rgba(21, 128, 61, 0.14) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 100% 100%, 22px 22px;
+            background:
+                radial-gradient(circle at 12% 15%, rgba(22, 163, 74, 0.14) 0%, transparent 40%),
+                radial-gradient(circle at 88% 85%, rgba(15, 118, 110, 0.14) 0%, transparent 42%),
+                var(--bg);
             min-height: 100vh;
-            padding: 28px 16px 56px;
-            position: relative;
-            overflow-x: hidden;
+            padding: 20px 16px 48px;
         }
-        .decor-orb { position: fixed; border-radius: 999px; pointer-events: none; z-index: 0; filter: blur(55px); opacity: 0.55; }
-        .orb-1 { width: 260px; height: 260px; top: -60px; left: -70px; background: #86efac; }
-        .orb-2 { width: 240px; height: 240px; bottom: 40px; right: -60px; background: #99f6e4; }
-        .app-shell { position: relative; z-index: 1; max-width: 1040px; margin: 0 auto; }
-        .hero-header {
-            background: linear-gradient(125deg, #0f3d2e 0%, #14532d 52%, #0f766e 100%);
-            color: #fff; border-radius: var(--r-xl); padding: 24px 26px;
-            box-shadow: var(--shadow-lg); position: relative; overflow: hidden; margin-bottom: 18px;
+        .app-shell {
+            max-width: 980px;
+            margin: 0 auto;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--r-xl);
+            box-shadow: var(--shadow);
+            overflow: hidden;
         }
-        .hero-header::after {
-            content: ""; position: absolute; width: 220px; height: 220px; right: -45px; top: -65px;
-            border-radius: 50%; border: 28px solid rgba(255, 255, 255, 0.08); pointer-events: none;
+        .top-nav {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 24px;
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--line);
+            background: var(--surface-2);
         }
-        .hero-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; position: relative; z-index: 1; }
-        .brand-group { display: flex; align-items: center; gap: 14px; }
-        .logo-mark {
-            width: 50px; height: 50px; border-radius: 15px; background: rgba(255, 255, 255, 0.16);
-            border: 1px solid rgba(255, 255, 255, 0.28); backdrop-filter: blur(8px);
-            display: grid; place-items: center; font-weight: 800; font-size: 19px;
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 17px;
+            color: var(--text);
+            text-decoration: none;
         }
-        .hero-title { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
-        .hero-sub { margin: 3px 0 0; font-size: 13px; color: rgba(255, 255, 255, 0.84); }
-        .live-badge {
-            display: inline-flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, 0.14);
-            border: 1px solid rgba(255, 255, 255, 0.25); padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
+        .brand-logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--green), var(--teal));
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-size: 13px;
+            font-weight: 800;
         }
-        .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.25); }
-        .stats-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 20px; }
-        @media (min-width: 720px) { .stats-strip { grid-template-columns: repeat(4, 1fr); } }
-        .stat-card {
-            background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md);
-            padding: 14px 16px; box-shadow: var(--shadow-sm); border-top: 3px solid var(--green-bright);
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
         }
-        .stat-card:nth-child(2) { border-top-color: var(--teal); }
-        .stat-card:nth-child(3) { border-top-color: var(--amber); }
-        .stat-card:nth-child(4) { border-top-color: #2563eb; }
-        .stat-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
-        .stat-num { margin-top: 4px; font-size: 20px; font-weight: 800; color: var(--text); }
-        .main-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
-        @media (min-width: 860px) { .main-grid { grid-template-columns: 0.95fr 1.15fr; align-items: start; } }
-        .panel {
-            background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-xl);
-            padding: 24px; box-shadow: var(--shadow-lg); backdrop-filter: blur(10px);
+        .nav-btn {
+            border: none;
+            background: transparent;
+            color: var(--muted);
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.16s ease;
         }
-        .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
-        .panel-title { margin: 0; font-size: 18px; font-weight: 700; }
-        .tag-accent { font-size: 11px; font-weight: 700; color: var(--teal); background: var(--teal-soft); padding: 4px 10px; border-radius: 999px; }
-        .panel-desc { margin: 0 0 18px; font-size: 13px; color: var(--muted); }
+        .nav-btn:hover {
+            color: var(--text);
+            background: #e6f1eb;
+        }
+        .nav-btn.active {
+            background: var(--green);
+            color: #fff;
+        }
+        .content-area {
+            padding: 26px 24px 30px;
+        }
+        .view-panel {
+            display: none;
+            animation: fadeIn 0.2s ease;
+        }
+        .view-panel.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero-banner {
+            background: linear-gradient(130deg, #0f3d2e 0%, #14532d 55%, #0f766e 100%);
+            color: #fff;
+            border-radius: var(--r-lg);
+            padding: 28px;
+            margin-bottom: 20px;
+        }
+        .hero-banner h1 {
+            margin: 0 0 8px;
+            font-size: 28px;
+            letter-spacing: -0.02em;
+        }
+        .hero-banner p {
+            margin: 0 0 18px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.86);
+            max-width: 560px;
+            line-height: 1.5;
+        }
+        .action-pill {
+            border: none;
+            background: #fff;
+            color: var(--green);
+            font-weight: 800;
+            font-size: 13px;
+            padding: 10px 18px;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        @media (min-width: 700px) {
+            .stats-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+        .stat-box {
+            background: var(--surface-2);
+            border: 1px solid var(--line);
+            border-top: 3px solid var(--green-bright);
+            border-radius: var(--r-md);
+            padding: 16px;
+        }
+        .stat-box:nth-child(2) { border-top-color: var(--teal); }
+        .stat-box:nth-child(3) { border-top-color: var(--amber); }
+        .stat-box:nth-child(4) { border-top-color: #2563eb; }
+        .stat-lbl { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+        .stat-val { font-size: 22px; font-weight: 800; margin-top: 4px; }
+        .section-title { margin: 0 0 4px; font-size: 21px; }
+        .section-sub { margin: 0 0 18px; font-size: 13px; color: var(--muted); }
         .field { margin-bottom: 14px; }
-        label { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 6px; }
-        input[type="number"], input[type="text"] {
-            width: 100%; padding: 12px 14px; font-size: 14px; color: var(--text);
-            background: var(--surface-2); border: 1.5px solid var(--line); border-radius: var(--r-md); transition: all 0.16s ease;
+        label { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+        input {
+            width: 100%; padding: 12px 14px; border: 1.5px solid var(--line);
+            border-radius: var(--r-md); font-size: 14px; background: var(--surface-2);
         }
-        input:focus { outline: none; background: #fff; border-color: var(--green-bright); box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.14); }
-        .quick-section-label { font-size: 11px; font-weight: 700; color: var(--muted); margin: 10px 0 6px; }
-        .chip-row { display: flex; flex-wrap: wrap; gap: 7px; }
+        input:focus { outline: none; background: #fff; border-color: var(--green-bright); }
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
         .chip {
-            border: 1px solid var(--line); background: var(--surface-2); color: var(--text);
-            border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.15s ease;
+            border: 1px solid var(--line); background: #fff; padding: 6px 12px;
+            border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer;
         }
-        .chip:hover { background: var(--green-soft); border-color: #86efac; color: var(--green); transform: translateY(-1px); }
-        .submit-btn {
-            width: 100%; margin-top: 10px; padding: 13px 18px; border: none; border-radius: var(--r-md);
-            background: linear-gradient(135deg, var(--green) 0%, var(--green-bright) 55%, var(--teal) 100%);
-            color: #fff; font-size: 14px; font-weight: 700; cursor: pointer;
-            box-shadow: 0 10px 20px -6px rgba(21, 128, 61, 0.45); transition: transform 0.14s ease, filter 0.14s ease;
+        .chip:hover { background: var(--green-soft); color: var(--green); border-color: #86efac; }
+        .btn-primary {
+            width: 100%; padding: 13px; border: none; border-radius: var(--r-md);
+            background: linear-gradient(135deg, var(--green), var(--teal));
+            color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; margin-top: 8px;
         }
-        .submit-btn:hover { transform: translateY(-1.5px); filter: brightness(1.03); }
-        .result-card {
-            display: none; margin-top: 18px; padding: 16px; border-radius: var(--r-lg);
-            background: linear-gradient(180deg, #f0fdf4 0%, #f7fee7 100%); border: 1px solid #bbf7d0;
+        .result-box {
+            display: none; margin-top: 16px; padding: 16px; border-radius: var(--r-lg);
+            background: #f0fdf4; border: 1px solid #bbf7d0;
         }
-        .result-card.is-error { background: var(--rose-soft); border-color: #fecdd3; color: var(--rose); }
-        .result-title { font-size: 13px; font-weight: 800; color: var(--green); margin-bottom: 10px; }
-        .result-card.is-error .result-title { color: var(--rose); }
-        .macro-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
-        .macro-item { background: #fff; border: 1px solid #d9f2e1; border-radius: 10px; padding: 10px 8px; text-align: center; }
-        .macro-k { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
-        .macro-v { display: block; font-size: 16px; font-weight: 800; margin-top: 2px; }
-        .feedback-box { background: rgba(255, 255, 255, 0.85); border: 1px solid #dcfce7; border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.45; }
-        .table-shell { border: 1px solid var(--line); border-radius: var(--r-lg); overflow-x: auto; background: #fff; }
+        .result-box.is-error { background: var(--rose-soft); border-color: #fecdd3; color: var(--rose); }
+        .macro-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+        .macro-pill { background: #fff; border-radius: 10px; padding: 10px; text-align: center; border: 1px solid #d9f2e1; }
+        .table-wrap { border: 1px solid var(--line); border-radius: var(--r-lg); max-height: 420px; overflow: auto; }
         table { width: 100%; border-collapse: collapse; font-size: 13px; }
-        thead th {
-            background: var(--surface-2); color: var(--muted); font-size: 11px; font-weight: 700;
-            text-transform: uppercase; letter-spacing: 0.04em; text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); white-space: nowrap;
-        }
-        tbody td { padding: 12px 14px; border-bottom: 1px solid #edf3ef; vertical-align: middle; }
-        tbody tr:last-child td { border-bottom: none; }
-        tbody tr:hover td { background: #f5fbf7; }
-        .meal-name { font-weight: 700; color: var(--text); display: block; }
-        .user-pill { display: inline-block; margin-top: 3px; font-size: 11px; font-weight: 600; color: var(--teal); background: var(--teal-soft); padding: 2px 8px; border-radius: 999px; }
-        .kcal-badge { font-weight: 800; color: var(--green); }
-        .sugar-badge { display: inline-block; font-size: 12px; font-weight: 700; color: var(--amber); background: var(--amber-soft); padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
-        .sodium-txt { font-weight: 600; color: #334155; white-space: nowrap; }
-        .empty-msg { text-align: center; padding: 28px 16px; color: var(--muted); font-size: 13px; }
+        th { background: var(--surface-2); text-align: left; padding: 12px 14px; font-size: 11px; text-transform: uppercase; color: var(--muted); position: sticky; top: 0; }
+        td { padding: 12px 14px; border-top: 1px solid #edf3ef; }
+        .badge-kcal { font-weight: 800; color: var(--green); }
+        .badge-sugar { background: var(--amber-soft); color: var(--amber); padding: 3px 8px; border-radius: 999px; font-weight: 700; font-size: 12px; }
     </style>
 </head>
 <body>
-    <div class="decor-orb orb-1"></div>
-    <div class="decor-orb orb-2"></div>
-
     @php
         $totalMeals = $meals->count();
         $totalCalories = $meals->sum('calories');
@@ -155,48 +207,51 @@
     @endphp
 
     <div class="app-shell">
-        <header class="hero-header">
-            <div class="hero-top">
-                <div class="brand-group">
-                    <div class="logo-mark">NS</div>
-                    <div>
-                        <h1 class="hero-title">NutriScan</h1>
-                        <p class="hero-sub">Smart Meal Nutrition Estimator &amp; History Dashboard</p>
-                    </div>
-                </div>
-                <div class="live-badge">
-                    <span class="pulse-dot"></span>
-                    <span>Laravel + MySQL Active</span>
-                </div>
-            </div>
+        <header class="top-nav">
+            <a href="#overview" class="brand" onclick="openTab('overview'); return false;">
+                <div class="brand-logo">NS</div>
+                <span>NutriScan</span>
+            </a>
+            <nav class="nav-links" aria-label="Main Navigation">
+                <button type="button" class="nav-btn active" data-tab="overview">Overview</button>
+                <button type="button" class="nav-btn" data-tab="scan-meal">Scan Meal</button>
+                <button type="button" class="nav-btn" data-tab="meal-history">Meal History</button>
+            </nav>
         </header>
 
-        <section class="stats-strip" aria-label="Nutrition overview">
-            <div class="stat-card">
-                <span class="stat-label">Logged Meals</span>
-                <div class="stat-num" id="statMeals">{{ $totalMeals }}</div>
-            </div>
-            <div class="stat-card">
-                <span class="stat-label">Total Calories</span>
-                <div class="stat-num" id="statCalories">{{ $totalCalories }} <span style="font-size:12px;font-weight:600;color:var(--muted);">kcal</span></div>
-            </div>
-            <div class="stat-card">
-                <span class="stat-label">Total Sugar</span>
-                <div class="stat-num" id="statSugar">{{ $totalSugar }} <span style="font-size:12px;font-weight:600;color:var(--muted);">g</span></div>
-            </div>
-            <div class="stat-card">
-                <span class="stat-label">Total Sodium</span>
-                <div class="stat-num" id="statSodium">{{ $totalSodium }} <span style="font-size:12px;font-weight:600;color:var(--muted);">mg</span></div>
-            </div>
-        </section>
-
-        <div class="main-grid">
-            <section class="panel">
-                <div class="panel-head">
-                    <h2 class="panel-title">Analyze New Meal</h2>
-                    <span class="tag-accent">Instant Scan</span>
+        <main class="content-area">
+            <!-- OVERVIEW ONLY -->
+            <section class="view-panel active" id="panel-overview">
+                <div class="hero-banner">
+                    <h1>Smart Meal Nutrition Tracker</h1>
+                    <p>Suriin ang calories, sugar, at sodium ng bawat pagkain at i-save nang direkta sa iyong database.</p>
+                    <button type="button" class="action-pill" onclick="openTab('scan-meal')">Scan Meal</button>
                 </div>
-                <p class="panel-desc">Ilagay ang pagkain o inumin mo para sukatin ang calories, sugar, at sodium.</p>
+
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-lbl">Logged Meals</div>
+                        <div class="stat-val" id="statMeals">{{ $totalMeals }}</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-lbl">Total Calories</div>
+                        <div class="stat-val" id="statCalories">{{ $totalCalories }} kcal</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-lbl">Total Sugar</div>
+                        <div class="stat-val" id="statSugar">{{ $totalSugar }} g</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-lbl">Total Sodium</div>
+                        <div class="stat-val" id="statSodium">{{ $totalSodium }} mg</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SCAN MEAL ONLY -->
+            <section class="view-panel" id="panel-scan-meal">
+                <h2 class="section-title">Scan Meal</h2>
+                <p class="section-sub">Ilagay ang pagkain o inumin para makuha ang nutrition estimate.</p>
 
                 <form id="mealForm">
                     <div class="field">
@@ -207,9 +262,7 @@
                     <div class="field">
                         <label for="meal_description">Meal Description</label>
                         <input type="text" id="meal_description" name="meal_description" placeholder="e.g., rice, chicken, milk tea" required>
-
-                        <div class="quick-section-label">Quick Presets:</div>
-                        <div class="chip-row">
+                        <div class="chips">
                             <button type="button" class="chip" data-meal="rice, chicken">rice, chicken</button>
                             <button type="button" class="chip" data-meal="rice, egg, milk tea">rice, egg, milk tea</button>
                             <button type="button" class="chip" data-meal="burger, fries, soda">burger, fries, soda</button>
@@ -217,24 +270,23 @@
                         </div>
                     </div>
 
-                    <button type="submit" class="submit-btn">Analyze &amp; Save Meal</button>
+                    <button type="submit" class="btn-primary">Analyze &amp; Save Meal</button>
                 </form>
 
-                <div id="resultBox" class="result-card"></div>
+                <div id="resultBox" class="result-box"></div>
             </section>
 
-            <section class="panel">
-                <div class="panel-head">
-                    <h2 class="panel-title">Meal History</h2>
-                    <span class="tag-accent">Persistent Log</span>
-                </div>
-                <p class="panel-desc">Pinakabagong meals na naka-save sa iyong database.</p>
+            <!-- MEAL HISTORY ONLY -->
+            <section class="view-panel" id="panel-meal-history">
+                <h2 class="section-title">Meal History</h2>
+                <p class="section-sub">Mga naka-save na meals sa iyong database.</p>
 
-                <div class="table-shell">
+                <div class="table-wrap">
                     <table>
                         <thead>
                             <tr>
-                                <th>Meal &amp; User</th>
+                                <th>Meal</th>
+                                <th>User</th>
                                 <th>Calories</th>
                                 <th>Sugar</th>
                                 <th>Sodium</th>
@@ -244,27 +296,46 @@
                         <tbody id="historyBody">
                             @forelse($meals as $meal)
                                 <tr>
-                                    <td>
-                                        <span class="meal-name">{{ $meal->meal_description }}</span>
-                                        <span class="user-pill">User #{{ $meal->user_id }}</span>
-                                    </td>
-                                    <td><span class="kcal-badge">{{ $meal->calories }} kcal</span></td>
-                                    <td><span class="sugar-badge">{{ $meal->sugar }} g</span></td>
-                                    <td><span class="sodium-txt">{{ $meal->sodium }} mg</span></td>
+                                    <td><strong>{{ $meal->meal_description }}</strong></td>
+                                    <td>#{{ $meal->user_id }}</td>
+                                    <td><span class="badge-kcal">{{ $meal->calories }} kcal</span></td>
+                                    <td><span class="badge-sugar">{{ $meal->sugar }} g</span></td>
+                                    <td>{{ $meal->sodium }} mg</td>
                                     <td>{{ $meal->feedback }}</td>
                                 </tr>
                             @empty
                                 <tr id="emptyRow">
-                                    <td colspan="5" class="empty-msg">Wala pang naka-save na meal. Subukang mag-log sa kaliwa.</td>
+                                    <td colspan="6" style="text-align:center;color:var(--muted);padding:24px;">Wala pang naka-save na meal.</td>
                                 </tr>
                             @endforelse
                         </tbody>
                     </table>
                 </div>
             </section>
-        </div>
+        </main>
     </div>
-<script>
+   <script>
+        const navBtns = document.querySelectorAll('.nav-btn');
+        const panels = {
+            'overview': document.getElementById('panel-overview'),
+            'scan-meal': document.getElementById('panel-scan-meal'),
+            'meal-history': document.getElementById('panel-meal-history'),
+        };
+
+        function openTab(tabName) {
+            if (!panels[tabName]) return;
+            Object.keys(panels).forEach((key) => {
+                panels[key].classList.toggle('active', key === tabName);
+            });
+            navBtns.forEach((btn) => {
+                btn.classList.toggle('active', btn.dataset.tab === tabName);
+            });
+        }
+
+        navBtns.forEach((btn) => {
+            btn.addEventListener('click', () => openTab(btn.dataset.tab));
+        });
+
         const form = document.getElementById('mealForm');
         const resultBox = document.getElementById('resultBox');
         const historyBody = document.getElementById('historyBody');
@@ -296,18 +367,13 @@
             sodiumSum += Number(sod) || 0;
 
             document.getElementById('statMeals').textContent = mealsCount;
-            document.getElementById('statCalories').innerHTML =
-                caloriesSum + ' <span style="font-size:12px;font-weight:600;color:var(--muted);">kcal</span>';
-            document.getElementById('statSugar').innerHTML =
-                sugarSum + ' <span style="font-size:12px;font-weight:600;color:var(--muted);">g</span>';
-            document.getElementById('statSodium').innerHTML =
-                sodiumSum + ' <span style="font-size:12px;font-weight:600;color:var(--muted);">mg</span>';
+            document.getElementById('statCalories').textContent = caloriesSum + ' kcal';
+            document.getElementById('statSugar').textContent = sugarSum + ' g';
+            document.getElementById('statSodium').textContent = sodiumSum + ' mg';
         }
 
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
-
-            const userIdVal = userIdInput.value;
             const mealDescVal = mealInput.value.trim();
             if (!mealDescVal) return;
 
@@ -320,7 +386,7 @@
                         'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
                     },
                     body: JSON.stringify({
-                        user_id: userIdVal,
+                        user_id: userIdInput.value,
                         meal_description: mealDescVal,
                     }),
                 });
@@ -329,52 +395,45 @@
 
                 if (!res.ok) {
                     resultBox.style.display = 'block';
-                    resultBox.className = 'result-card is-error';
-                    resultBox.innerHTML =
-                        '<div class="result-title">Error (' + esc(res.status) + ')</div>' +
-                        '<div>' + esc(json.message || 'Pakisuri ang iyong input.') + '</div>';
+                    resultBox.className = 'result-box is-error';
+                    resultBox.innerHTML = '<strong>Error (' + esc(res.status) + '):</strong> ' + esc(json.message || 'Invalid input.');
                     return;
                 }
 
                 const d = json.data;
                 resultBox.style.display = 'block';
-                resultBox.className = 'result-card';
+                resultBox.className = 'result-box';
                 resultBox.innerHTML =
-                    '<div class="result-title">' + esc(json.message || 'Meal analyzed and saved.') + '</div>' +
-                    '<div class="macro-grid">' +
-                        '<div class="macro-item"><span class="macro-k">Calories</span><span class="macro-v" style="color:var(--green);">' + esc(d.calories) + ' kcal</span></div>' +
-                        '<div class="macro-item"><span class="macro-k">Sugar</span><span class="macro-v" style="color:var(--amber);">' + esc(d.sugar) + ' g</span></div>' +
-                        '<div class="macro-item"><span class="macro-k">Sodium</span><span class="macro-v" style="color:var(--teal);">' + esc(d.sodium) + ' mg</span></div>' +
+                    '<strong style="color:var(--green);">' + esc(json.message || 'Meal analyzed and saved.') + '</strong>' +
+                    '<div class="macro-row">' +
+                        '<div class="macro-pill"><small>Calories</small><br><strong>' + esc(d.calories) + ' kcal</strong></div>' +
+                        '<div class="macro-pill"><small>Sugar</small><br><strong>' + esc(d.sugar) + ' g</strong></div>' +
+                        '<div class="macro-pill"><small>Sodium</small><br><strong>' + esc(d.sodium) + ' mg</strong></div>' +
                     '</div>' +
-                    '<div class="feedback-box"><strong>Feedback:</strong> ' + esc(d.feedback) + '</div>';
+                    '<div><strong>Feedback:</strong> ' + esc(d.feedback) + ' <button type="button" class="chip" style="margin-left:8px;" onclick="openTab(\'meal-history\')">View Meal History</button></div>';
 
                 const emptyRow = document.getElementById('emptyRow');
                 if (emptyRow) emptyRow.remove();
 
-                const newRow =
+                historyBody.insertAdjacentHTML('afterbegin',
                     '<tr>' +
-                        '<td><span class="meal-name">' + esc(d.meal_description) + '</span><span class="user-pill">User #' + esc(d.user_id) + '</span></td>' +
-                        '<td><span class="kcal-badge">' + esc(d.calories) + ' kcal</span></td>' +
-                        '<td><span class="sugar-badge">' + esc(d.sugar) + ' g</span></td>' +
-                        '<td><span class="sodium-txt">' + esc(d.sodium) + ' mg</span></td>' +
+                        '<td><strong>' + esc(d.meal_description) + '</strong></td>' +
+                        '<td>#' + esc(d.user_id) + '</td>' +
+                        '<td><span class="badge-kcal">' + esc(d.calories) + ' kcal</span></td>' +
+                        '<td><span class="badge-sugar">' + esc(d.sugar) + ' g</span></td>' +
+                        '<td>' + esc(d.sodium) + ' mg</td>' +
                         '<td>' + esc(d.feedback) + '</td>' +
-                    '</tr>';
+                    '</tr>'
+                );
 
-                historyBody.insertAdjacentHTML('afterbegin', newRow);
                 refreshStats(d.calories, d.sugar, d.sodium);
-
                 mealInput.value = '';
-                mealInput.focus();
             } catch (err) {
                 resultBox.style.display = 'block';
-                resultBox.className = 'result-card is-error';
-                resultBox.innerHTML =
-                    '<div class="result-title">Request Failed</div>' +
-                    '<div>' + esc(err.message) + '</div>';
+                resultBox.className = 'result-box is-error';
+                resultBox.innerHTML = '<strong>Request Failed:</strong> ' + esc(err.message);
             }
         });
     </script>
 </body>
 </html>
-
-
